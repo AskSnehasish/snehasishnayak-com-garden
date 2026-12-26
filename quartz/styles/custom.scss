@@ -1,3 +1,19 @@
 @use "./variables.scss" as *;
 
-// put your custom CSS here!
+/* Personal site design language, adapted for a connected reading space. */
+:root {
+  --bodyFont: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --headerFont: var(--bodyFont);
+  --titleFont: var(--bodyFont);
+  --codeFont: ui-monospace, SFMono-Regular, Consolas, monospace;
+}
+body { font-family: var(--bodyFont); font-size: 1.0625rem; line-height: 1.65; }
+h1, h2, h3 { letter-spacing: -.035em; line-height: 1.2; }
+h1.article-title { font-size: clamp(2rem, 4vw, 2.8rem); margin-bottom: .7rem; }
+.page-title { font-size: 1.15rem; font-weight: 760; letter-spacing: -.035em; line-height: 1.3; }
+article { max-width: 46.25rem; }
+.sidebar { font-size: .95rem; }
+.graph-container, .search-button, .callout { border-radius: .42rem; }
+a.internal { text-decoration-thickness: 1px; text-underline-offset: 3px; }
+footer { border-top: 1px solid var(--lightgray); padding-top: 1rem; }
+@media (max-width: 800px) { body { font-size: 1rem; } }
