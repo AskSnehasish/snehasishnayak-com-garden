@@ -373,3 +373,28 @@ body[data-slug="index"] .sidebar.right>.recent-notes{padding:1rem 1.2rem}
  body[data-slug="index"] .sidebar.right>.graph .graph-container{height:17rem;min-height:17rem}
  .page>#quartz-body footer{padding:.6rem 0}
 }
+
+
+/* Constrain canvas parent before the graph's resize observer measures it. */
+.page>#quartz-body .sidebar.right{
+  flex-wrap:nowrap!important;align-items:stretch;width:100%;max-width:100%;
+}
+.page>#quartz-body .sidebar.right>*{
+  box-sizing:border-box;min-width:0;max-width:100%;width:100%;
+  flex:0 0 auto;max-height:none;
+}
+.page>#quartz-body .sidebar.right .graph-outer,
+.page>#quartz-body .sidebar.right .graph-container{
+  width:100%;min-width:0;max-width:100%;box-sizing:border-box;
+}
+.page>#quartz-body .sidebar.right .graph-container{
+  contain:inline-size;overflow:hidden;
+}
+.page>#quartz-body .sidebar.right .graph-container canvas{
+  max-width:100%;display:block;
+}
+@media(min-width:801px) and (max-width:1200px){
+  body:not([data-slug="index"]) .page>#quartz-body .sidebar.right{
+    flex-direction:column;
+  }
+}
