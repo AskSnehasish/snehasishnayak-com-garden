@@ -47,3 +47,9 @@ a,button,input,summary{-webkit-tap-highlight-color:transparent}a:focus-visible,b
 .editorial-center .page-listing .tags li{list-style:none;margin:0}
 .editorial-center .page-listing .tags a{font-size:12px;color:var(--garden-accent);background:none;font-weight:500;padding:0}
 @media(max-width:600px){.editorial-center .page-listing .section-li .section{grid-template-columns:85px minmax(0,1fr);gap:4px 12px}.editorial-center .page-listing .tags{grid-column:2}.editorial-center .page-listing .desc h2{font-size:16px}}
+
+/* Keep the masthead and reading column on the same visual grid. */
+.garden-masthead{max-width:680px;box-sizing:border-box;gap:14px}
+.garden-navigation{gap:16px}
+.editorial-tools .search-button{min-width:0}
+@media(max-width:800px){.garden-masthead{gap:12px}.garden-navigation{gap:19px}}
