@@ -1,17 +1,17 @@
 ---
-title: Digital Garden
+title: A garden of ideas
 tags:
   - garden
 ---
-A living index of ideas, observations and connected notes. Explore a subject, follow an unexpected connection, or return as the garden grows.
+A digital garden is a place to connect what you learn, revisit an idea as it changes, and find new ways of thinking. Unlike a chronological blog, there is no single path through the notes.
 
-Use the explorer to browse folders, search to find an idea, and the graph to see how notes connect. These example pages demonstrate the structure.
+A public, evolving notebook. Explore by subject or follow the links between ideas; the graph lets you see the connections.
 
-## Explore the garden
+## Start exploring
 
 - [[Ideas/Connected thinking|Connected thinking]] How links between individual ideas turn an archive into a network of knowledge.
-- [[Practice/Note-taking workflow|Note-taking workflow]] A simple way to capture, clarify and connect a note.
+- [[Practice/Note-taking workflow|Note-taking workflow]] Capture, clarify and connect a note so it becomes useful later.
 - [[Practice/Growing a garden|Growing a garden]] A lightweight rhythm for revisiting and developing notes.
 
 > [!note] A garden is never finished
-> Notes evolve over time. Follow their links to explore the connections, and check back for revisions.
+> These starter notes illustrate the collection's structure. Notes can be revised, developed and linked over time.
