@@ -9,7 +9,7 @@ function writings(componentData: PageFrameProps["componentData"]): Writing[] {
   return componentData.allFiles.flatMap(file => {
     const slug = file.slug as FullSlug | undefined
     const fm = (file.frontmatter ?? {}) as Record<string, unknown>
-    if (!slug || slug === "index" || slug.startsWith("tags/") || !String(file.relativePath ?? "").toLowerCase().endsWith(".md") || file.unlisted === true || file.encrypted === true || fm.password || fm.publish === false) return []
+    if (!slug || slug === "index" || slug.endsWith("/index") || slug.startsWith("tags/") || !String(file.relativePath ?? "").toLowerCase().endsWith(".md") || file.unlisted === true || file.encrypted === true || fm.password || fm.publish === false) return []
     const title = String(fm.title ?? slug.split("/").at(-1) ?? "")
     if (!title) return []
     const raw = typeof fm.description === "string" ? fm.description : typeof file.text === "string" ? file.text : typeof file.description === "string" ? file.description : ""
@@ -48,6 +48,6 @@ export const DefaultFrame: PageFrame={
       {isHome?<GardenHome entries={entries} base={base}/>:related.length>0&&<section class="garden-section related-writing" aria-labelledby="related"><h2 class="section-label" id="related">Related notes</h2><ul>{related.map(note=><li><a href={base+"/"+encodeURI(simplifySlug(note.slug))}>{note.title}</a></li>)}</ul></section>}
       <div class="page-footer">{afterBody.map(BodyComponent=><BodyComponent {...componentData}/>)}</div>
       {right.length>0&&<details class="garden-explore" id="explore"><summary><span>Explore the garden</span><span class="explore-hint">Folders, connections and graph</span></summary><aside class="right sidebar editorial-discovery" aria-label="Garden discovery">{right.map(BodyComponent=><BodyComponent {...componentData}/>)}</aside></details>}
-    </main>{footer.map(FooterComponent=><FooterComponent {...componentData}/>)}</div>
+    </main>{footer.map(FooterComponent=><FooterComponent {...componentData}/>)}<script dangerouslySetInnerHTML={{__html:"function openGarden(){if(location.hash===\"#explore\"){document.getElementById(\"explore\")?.setAttribute(\"open\",\"\")}}document.addEventListener(\"click\",event=>{if(event.target instanceof Element && event.target.closest('.garden-navigation a[href=\"#explore\"]')) document.getElementById(\"explore\")?.setAttribute(\"open\",\"\")});window.addEventListener(\"hashchange\",openGarden);openGarden();"}}/></div>
  }
 }
