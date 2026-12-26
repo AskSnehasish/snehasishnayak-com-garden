@@ -398,3 +398,40 @@ body[data-slug="index"] .sidebar.right>.recent-notes{padding:1rem 1.2rem}
     flex-direction:column;
   }
 }
+
+/* One explorer position on every public route, including the landing page. */
+@media(min-width:801px){
+  body[data-slug="index"] .page>#quartz-body{
+    grid-template-columns:minmax(196px,230px) minmax(0,1fr);
+    grid-template-rows:auto auto auto auto;
+    grid-template-areas:"brand toolbar" "library grid-center" "library grid-sidebar-right" "grid-footer grid-footer";
+  }
+  body[data-slug="index"] .sidebar.left>.explorer{
+    grid-area:library;position:sticky;top:1rem;min-height:12rem;
+    max-height:calc(100vh - 2rem);padding:1rem 1.1rem;overflow:auto;
+  }
+  body[data-slug="index"] .sidebar.left>.explorer .explorer-content{
+    min-height:0;max-height:calc(100vh - 7rem);overflow:auto;
+  }
+  body[data-slug="index"] .sidebar.left>.explorer .explorer-content>ul{
+    display:block;margin:0;gap:0;
+  }
+  body[data-slug="index"] .sidebar.left>.explorer .explorer-content>ul>li{width:100%}
+  body[data-slug="index"] .page>#quartz-body .sidebar.right{align-self:start;grid-area:grid-sidebar-right}
+}
+@media(min-width:1201px){
+  body[data-slug="index"] .page>#quartz-body{
+    grid-template-columns:minmax(205px,230px) minmax(0,1fr) minmax(270px,320px);
+    grid-template-rows:auto auto auto;
+    grid-template-areas:"brand toolbar toolbar" "library grid-center grid-sidebar-right" "grid-footer grid-footer grid-footer";
+  }
+  body[data-slug="index"] .sidebar.right>.graph .graph-container{
+    height:21rem;min-height:21rem;
+  }
+}
+@media(min-width:801px) and (max-width:1050px){
+  body[data-slug="index"] article .markdown-rendered>.el-ul>ul{grid-template-columns:1fr}
+}
+@media(min-width:1201px) and (max-width:1440px){
+  body[data-slug="index"] article .markdown-rendered>.el-ul>ul{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
